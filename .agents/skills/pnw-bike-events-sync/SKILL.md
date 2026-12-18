@@ -70,3 +70,11 @@ Use this skill to maintain the master `PNW Bike Events` calendar.
 - `scripts/dedupe_calendar.py` removes older duplicate entries while keeping the canonical synced event with `pnw_source_*` metadata.
 - `references/source-registry.md` lists the default source families, URLs, and handling notes.
 - `references/event-policy.md` captures which event types belong in scope.
+
+## Review renamed duplicates
+
+After applying and running the separate exact dedupe pass, use
+`uv run python .agents/skills/pnw-bike-events-sync/scripts/review_semantic_duplicates.py`
+to list likely renamed duplicates on future dates. The JSON suggests a canonical
+entry and explains the match. It does not change the calendar; review each pair
+before taking any action. Use `--output` to save the report.
